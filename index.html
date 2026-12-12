@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6651a3">
+<title>SellerMate - Business Toolkit</title>
+<style>
+:root{--purple:#6651a3;--light:#f3f0fa;--ink:#29243a;--muted:#777386}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6fa;color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--purple);color:white;padding:24px 18px}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#eee7ff}
+main{max-width:850px;margin:auto;padding:18px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:15px}
+nav button{border:0;border-radius:9px;padding:11px 15px;background:#e9e5f2;color:#493d69;white-space:nowrap}
+nav button.active{background:var(--purple);color:white}
+.card{background:white;border:1px solid #e9e5ef;border-radius:15px;padding:17px;margin-bottom:15px;box-shadow:0 3px 12px #25203a08}
+h2{font-size:20px;margin:3px 0 16px}
+h3{font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--light);border-radius:12px;padding:14px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd7e8;border-radius:9px;background:white;font-size:15px;color:var(--ink)}
+textarea{min-height:65px}
+.action{background:var(--purple);color:white;border:0;padding:12px 17px;border-radius:9px;margin-top:13px;font-size:14px}
+.secondary{background:#eeeaf5;color:#493d69;border:0;padding:9px 12px;border-radius:8px}
+.result{background:var(--light);padding:15px;border-radius:10px;margin-top:15px}
+.result strong{font-size:22px;color:var(--purple)}
+.item{border-bottom:1px solid #eee;padding:12px 0}
+.item:last-child{border:0}
+.item p{margin:5px 0;color:var(--muted);font-size:13px}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.hidden{display:none}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>SellerMate</h1>
+<p>Your small business, organized.</p>
+</header>
+<main>
+<nav>
+<button class="active" data-tab="home">Dashboard</button>
+<button data-tab="calculator">Profit</button>
+<button data-tab="products">Products</button>
+<button data-tab="orders">Orders</button>
+<button data-tab="invoice">Invoice</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Business overview</h2>
+<div class="stats">
+<div class="stat"><small>Products</small><strong id="totalProducts">0</strong></div>
+<div class="stat"><small>Orders</small><strong id="totalOrders">0</strong></div>
+<div class="stat"><small>Sales</small><strong id="totalSales">0</strong></div>
+<div class="stat"><small>Estimated profit</small><strong id="totalProfit">0</strong></div>
+</div>
+</div>
+<div class="card">
+<h2>Welcome to SellerMate!</h2>
+<p>Manage your products, track orders, calculate profits and prepare invoices in one place.</p>
+<p>Start by using the Profit Calculator or adding your first product.</p>
+</div>
+</section>
+
+<section id="calculator" class="hidden">
+<div class="card">
+<h2>Profit Calculator</h2>
+<label>Currency</label>
+<select id="currency">
+<option value="PKR">PKR (Rs.)</option>
+<option value="USD">USD ($)</option>
+<option value="GBP">GBP (£)</option>
+<option value="AED">AED</option>
+</select>
+<label>Selling price</label>
+<input id="selling" type="number" min="0" placeholder="e.g. 2500">
+<label>Product cost</label>
+<input id="cost" type="number" min="0" placeholder="e.g. 1200">
+<label>Shipping cost</label>
+<input id="shipping" type="number" min="0" placeholder="e.g. 200">
+<label>Other expenses</label>
+<input id="other" type="number" min="0" placeholder="e.g. 100">
+<button class="action" onclick="calculate()">Calculate profit</button>
+<div class="result" id="profitResult">Enter your costs and selling price to calculate profit.</div>
+</div>
+</section>
+
+<section id="products" class="hidden">
+<div class="card">
+<h2>Add a product</h2>
+<label>Product name</label>
+<input id="productName" placeholder="e.g. Handmade wallet">
+<label>Product cost</label>
+<input id="productCost" type="number" min="0" placeholder="Cost">
+<label>Selling price</label>
+<input id="productPrice" type="number" min="0" placeholder="Selling price">
+<label>Stock quantity</label>
+<input id="productStock" type="number" min="0" placeholder="Quantity">
+<button class="action" onclick="addProduct()">Add product</button>
+</div>
+<div class="card">
+<h2>Your products</h2>
+<div id="productList" class="empty">No products added yet.</div>
+</div>
+</section>
+
+<section id="orders" class="hidden">
+<div class="card">
+<h2>Add an order</h2>
+<label>Customer name</label>
+<input id="customer" placeholder="Customer name">
+<label>Product / order details</label>
+<input id="orderDetails" placeholder="What did they order?">
+<label>Order amount</label>
+<input id="orderAmount" type="number" min="0" placeholder="Amount">
+<label>Order status</label>
+<select id="orderStatus">
+<option>Pending</option>
+<option>Processing</option>
+<option>Completed</option>
+</select>
+<button class="action" onclick="addOrder()">Save order</button>
+</div>
+<div class="card">
+<h2>Your orders</h2>
+<div id="orderList" class="empty">No orders added yet.</div>
+</div>
+</section>
+
+<section id="invoice" class="hidden">
+<div class="card">
+<h2>Invoice Generator</h2>
+<label>Your business name</label>
+<input id="businessName" placeholder="Your shop name">
+<label>Customer name</label>
+<input id="invoiceCustomer" placeholder="Customer name">
+<label>Product / service</label>
+<input id="invoiceItem" placeholder="Product name">
+<label>Quantity</label>
+<input id="invoiceQty" type="number" min="1" value="1">
+<label>Price per item</label>
+<input id="invoicePrice" type="number" min="0" placeholder="Price">
+<button class="action" onclick="makeInvoice()">Generate invoice</button>
+<div id="invoiceResult"></div>
+</div>
+</section>
+</main>
+<footer>SellerMate © 2026 · Your business, organized.</footer>
+
+<script>
+const getData=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
+const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+let products=getData("sm_products");
+let orders=getData("sm_orders");
+
+document.querySelectorAll("nav button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(btn.dataset.tab).classList.remove("hidden");
+});
+});
+
+function money(value){
+const c=document.getElementById("currency").value;
+return new Intl.NumberFormat("en-US",{style:"currency",currency:c,maximumFractionDigits:2}).format(value);
+}
+function calculate(){
+let s=Number(document.getElementById("selling").value);
+let c=Number(document.getElementById("cost").value);
+let sh=Number(document.getElementById("shipping").value||0);
+let o=Number(document.getElementById("other").value||0);
+if(s<=0||c<0||sh<0||o<0){alert("Enter valid amounts.");return;}
+let profit=s-c-sh-o;
+let margin=(profit/s)*100;
+document.getElementById("profitResult").innerHTML=
+"Total expenses: <strong>"+money(c+sh+o)+"</strong><br><br>"+
+"Estimated profit: <strong>"+money(profit)+"</strong><br><br>"+
+"Profit margin: <strong>"+margin.toFixed(1)+"%</strong>";
+}
+function addProduct(){
+let name=document.getElementById("productName").value.trim();
+let cost=Number(document.getElementById("productCost").value);
+let price=Number(document.getElementById("productPrice").value);
+let stock=Number(document.getElementById("productStock").value);
+if(!name||cost<0||price<=0||stock<0){alert("Please enter valid product details.");return;}
+products.push({name,cost,price,stock});
+saveData("sm_products",products);
+["productName","productCost","productPrice","productStock"].forEach(id=>document.getElementById(id).value="");
+render();
+}
+function addOrder(){
+let customer=document.getElementById("customer").value.trim();
+let details=document.getElementById("orderDetails").value.trim();
+let amount=Number(document.getElementById("orderAmount").value);
+let status=document.getElementById("orderStatus").value;
+if(!customer||!details||amount<=0){alert("Please complete all order details.");return;}
+orders.push({customer,details,amount,status});
+saveData("sm_orders",orders);
+["customer","orderDetails","orderAmount"].forEach(id=>document.getElementById(id).value="");
+render();
+}
+function removeItem(type,index){
+if(!confirm("Delete this entry?"))return;
+if(type==="product"){products.splice(index,1);saveData("sm_products",products);}
+else{orders.splice(index,1);saveData("sm_orders",orders);}
+render();
+}
+function render(){
+document.getElementById("totalProducts").textContent=products.length;
+document.getElementById("totalOrders").textContent=orders.length;
+let sales=orders.reduce((a,b)=>a+(b.status==="Completed"?b.amount:0),0);
+document.getElementById("totalSales").textContent=sales.toLocaleString();
+document.getElementById("totalProfit").textContent=orders.filter(o=>o.status==="Completed").reduce((a,o)=>a+o.amount,0).toLocaleString();
+document.getElementById("productList").innerHTML=products.length?products.map((p,i)=>`<div class="item"><b>${escapeText(p.name)}</b><p>Cost: ${p.cost} · Price: ${p.price} · Stock: ${p.stock}</p><button class="secondary" onclick="removeItem('product',${i})">Delete</button></div>`).join(""):"No products added yet.";
+document.getElementById("orderList").innerHTML=orders.length?orders.map((o,i)=>`<div class="item"><b>${escapeText(o.customer)}</b><p>${escapeText(o.details)} · ${o.amount} · ${escapeText(o.status)}</p><button class="secondary" onclick="removeItem('order',${i})">Delete</button></div>`).join(""):"No orders added yet.";
+}
+function escapeText(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function makeInvoice(){
+let business=document.getElementById("businessName").value.trim();
+let customer=document.getElementById("invoiceCustomer").value.trim();
+let item=document.getElementById("invoiceItem").value.trim();
+let qty=Number(document.getElementById("invoiceQty").value);
+let price=Number(document.getElementById("invoicePrice").value);
+if(!business||!customer||!item||qty<=0||price<=0){alert("Complete all invoice fields.");return;}
+let total=qty*price;
+document.getElementById("invoiceResult").innerHTML=
+`<div class="result" id="printInvoice"><h2>${escapeText(business)}</h2><h3>INVOICE</h3><p>Customer: ${escapeText(customer)}</p><p>Item: ${escapeText(item)}</p><p>Quantity: ${qty}</p><p>Price per item: ${price}</p><hr><strong>Total: ${total}</strong></div><button class="action" onclick="window.print()">Print / Save PDF</button>`;
+}
+render();
+</script>
+</body>
+</html>
