@@ -29,9 +29,26 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:3px}.fld{margin
 @media(max-width:640px){table.rs thead{display:none}table.rs tr{display:block;border:1px solid #ddd8cc;border-radius:8px;margin:8px 0;padding:4px}table.rs td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 6px}table.rs td::before{content:attr(data-l);font-weight:600;color:#5a645e;flex:none}.br{grid-template-columns:80px 1fr 80px}}
 @media print{.noprint,header,nav,#toast{display:none!important}body{background:#fff}main{padding:0;max-width:none}.inv{border:0;padding:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{--g:linear-gradient(135deg,#5b21b6,#7c3aed 55%,#2563eb)}
+body{background:#f6f4fb;color:#1e1b2e}header{background:var(--g);display:flex;align-items:center;gap:8px}header .btn{margin-left:auto;background:#fff3;box-shadow:none;color:#fff}
+nav{border-color:#e4def5}nav button{background:#efeafb;color:#3b2a75}nav button[aria-current=page]{background:var(--g);color:#fff}
+.btn{background:var(--g);border-radius:10px;box-shadow:0 2px 6px #5b21b633;transition:transform .1s}.btn:active{transform:scale(.98)}.btn.ghost{background:#ede9fe;color:#4c1d95;box-shadow:none}.btn.red{background:#be123c}
+.card,.st,details{border-color:#e4def5;border-radius:14px;box-shadow:0 1px 3px #4c1d9514}.st{border-left:1px solid #e4def5;border-top:3px solid #7c3aed}.st:nth-child(3n){border-top-color:#2563eb}.st:nth-child(5n){border-top-color:#ec4899}.st small{display:block;font-size:12px;color:#6b6585}
+.tr i{background:var(--g)}:focus-visible{outline-color:#7c3aed}.b-Pending{background:#fef3c7}.it th{background:#ede9fe}.ih h1{color:#5b21b6}.inv.mod .ih{background:var(--g);color:#fff;padding:14px;border-radius:10px}.inv.mod .ih h1{color:#fff}
+.cc{display:flex;gap:8px;align-items:flex-end;height:150px;overflow-x:auto;padding-top:6px}.cg{flex:1 0 44px;display:flex;flex-direction:column;height:100%}.cb{flex:1;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid #d9d4ea}.cb i{flex:1;border-radius:3px 3px 0 0;min-height:1px}.c0{background:#6d28d9}.c1{background:#ec4899}.cg span{font-size:11px;text-align:center}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px}
+@media(prefers-reduced-motion:no-preference){main>*{animation:fi .25s ease}@keyframes fi{from{opacity:0}}}
+#landing{display:none}body.land #landing{display:block}body.land header,body.land nav,body.land main{display:none}
+.hero{background:var(--g);color:#fff;padding:44px 16px;text-align:center}.hero h1{font-size:clamp(28px,7vw,44px);margin:0 0 10px}.hero p{max-width:580px;margin:0 auto 18px}.hero .btn{background:#fff;color:#4c1d95}
+.sec{max-width:1000px;margin:0 auto;padding:22px 14px}details{background:#fff;border:1px solid #e4def5;padding:10px 12px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}
 </style></head><body>
 <header class="noprint">SellerMate<small>Run your online shop</small></header>
 <nav id="nav" class="noprint" aria-label="Main sections"></nav>
+<div id="landing"><div class="hero"><h1>Run your online shop with confidence</h1><p>SellerMate helps small online sellers track products, orders, COD payments, customers and expenses, and see estimated profit, right in your browser.</p><button type="button" class="btn" data-act="openApp">Open SellerMate</button></div>
+<div class="sec"><h2>Everything in one place</h2><div class="grid"><div class="card"><b>Dashboard &amp; analytics</b><br>Revenue, orders, estimated profit and monthly trends with date filters.</div><div class="card"><b>Inventory</b><br>SKU, categories, stock adjustments and low-stock alerts.</div><div class="card"><b>Orders &amp; COD</b><br>Statuses, couriers, tracking numbers and COD collection.</div><div class="card"><b>Customers</b><br>Profiles with order history and total spend.</div><div class="card"><b>Calculators</b><br>Profit and marketplace fee calculators.</div><div class="card"><b>Invoices &amp; marketing</b><br>Print or save invoices as PDF, plus ready-made text templates.</div><div class="card"><b>Export &amp; backup</b><br>CSV exports and full JSON backup and restore.</div></div></div>
+<div class="sec"><h2>Dashboard preview</h2><div class="card"><p class="hint">Illustration only, not real data.</p><div class="cc" style="height:110px"><div class="cg"><div class="cb"><i class="c0" style="height:40%"></i><i class="c1" style="height:20%"></i></div></div><div class="cg"><div class="cb"><i class="c0" style="height:60%"></i><i class="c1" style="height:30%"></i></div></div><div class="cg"><div class="cb"><i class="c0" style="height:50%"></i><i class="c1" style="height:25%"></i></div></div><div class="cg"><div class="cb"><i class="c0" style="height:85%"></i><i class="c1" style="height:35%"></i></div></div><div class="cg"><div class="cb"><i class="c0" style="height:70%"></i><i class="c1" style="height:30%"></i></div></div></div></div></div>
+<div class="sec"><h2>Why small sellers use it</h2><ul><li>See estimated profit, not just sales.</li><li>Keep track of COD money still to collect.</li><li>Spot low stock before you run out.</li><li>No sign-up. Your data stays on your device.</li></ul></div>
+<div class="sec"><h2>FAQ</h2><details><summary>Where is my data stored?</summary><p>In this browser on this device only. It is not synced between devices. Clearing browser data deletes it, so export backups regularly.</p></details><details><summary>Do I need an account?</summary><p>No. There is no login.</p></details><details><summary>Does changing currency convert my amounts?</summary><p>No. It only changes the label. Existing amounts are not converted.</p></details><details><summary>Is the marketing text AI-generated?</summary><p>No. It uses editable templates.</p></details><details><summary>Does it work on my phone?</summary><p>Yes, in modern mobile browsers such as Chrome on Android.</p></details></div>
+<div class="sec"><h2>Support</h2><p>Contact details have not been added yet. The site owner can add them here.</p><button type="button" class="btn" data-act="openApp">Open SellerMate</button></div></div>
 <main id="main"><noscript>SellerMate needs JavaScript enabled.</noscript></main>
 <div id="mr"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -202,6 +219,95 @@ function onIn(e){const t=e.target;try{
 document.addEventListener('input',onIn);document.addEventListener('change',onIn);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mr').firstChild)closeModal()});
 window.addEventListener('error',()=>toast('Unexpected error. Your saved data is safe.','err'));
+/* ===== V3 layer ===== */
+try{const r=store&&store.getItem(KEY);if(r&&!store.getItem(KEY+'_pre_v3')&&!JSON.parse(r).v)store.setItem(KEY+'_pre_v3',r)}catch(e){}
+const _sv=save;save=()=>{D.v=3;return _sv()};
+NAVS[NAVS.length-1][1]='Backup & Settings';
+const RG={p:'all',f:'',t:''};
+const dstr=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+function rgB(){const d=new Date();if(RG.p==='7'||RG.p==='30'){const s=new Date(d);s.setDate(s.getDate()-(+RG.p-1));return[dstr(s),dstr(d)]}
+ if(RG.p==='month')return[dstr(new Date(d.getFullYear(),d.getMonth(),1)),dstr(d)];if(RG.p==='year')return[d.getFullYear()+'-01-01',dstr(d)];if(RG.p==='custom')return[RG.f,RG.t];return['','']}
+const inR=x=>{const[a,b]=rgB(),s=String(x||'');return(!a||s>=a)&&(!b||s<=b)};
+const rgUI=()=>`<div class="card bar"><div><label for="rg_p">Date range</label><select id="rg_p" data-rg="p">${[['all','All time'],['7','Last 7 days'],['30','Last 30 days'],['month','This month'],['year','This year'],['custom','Custom']].map(([v,l])=>`<option value="${v}"${RG.p===v?' selected':''}>${l}</option>`).join('')}</select></div>${RG.p==='custom'?`<div><label for="rg_f">From</label><input id="rg_f" type="date" data-rg="f" value="${esc(RG.f)}"></div><div><label for="rg_t">To</label><input id="rg_t" type="date" data-rg="t" value="${esc(RG.t)}"></div>`:''}</div>`;
+function MR(){const fo=D.orders.filter(o=>inR(o.date)),fe=D.expenses.filter(e=>inR(e.date)),act=fo.filter(o=>o.status!=='Cancelled'&&o.status!=='Returned'),bp={};let cogs=0,unm=0;
+ act.forEach(o=>{const p=findP(o.product),q=num(o.qty);if(p)cogs+=num(p.cost)*q;else unm++;const k=String(o.product||'').trim()||'(no product)';bp[k]=bp[k]||[0,0];bp[k][0]+=q;bp[k][1]+=num(o.amount)});
+ const rev=sum(act,o=>num(o.amount)),exp=sum(fe,e=>num(e.amount)),cn=s=>fo.filter(o=>o.status===s).length;
+ return{fo,fe,act,rev,cogs,unm,exp,profit:rev-cogs-exp,aov:act.length?rev/act.length:0,del:cn('Delivered'),pen:cn('Pending'),can:cn('Cancelled'),ret:cn('Returned'),best:Object.entries(bp).sort((a,b)=>b[1][0]-a[1][0]).slice(0,5)}}
+function mon(m){const g={},t=k=>g[k]=g[k]||{n:0,r:0,c:0,e:0};
+ m.act.forEach(o=>{const x=t(String(o.date).slice(0,7)),p=findP(o.product);x.n++;x.r+=num(o.amount);if(p)x.c+=num(p.cost)*num(o.qty)});
+ m.fe.forEach(e=>{t(String(e.date).slice(0,7)).e+=num(e.amount)});
+ return Object.keys(g).sort().map(k=>({k,...g[k],p:g[k].r-g[k].c-g[k].e}))}
+const s3=(l,v,h)=>`<div class="st"><b>${esc(v)}</b><span>${esc(l)}</span>${h?`<small>${esc(h)}</small>`:''}</div>`;
+function mchart(ms){if(!ms.length)return '<p class="hint">No data in this date range.</p>';const mx=Math.max(1,...ms.flatMap(x=>[x.r,x.e]));
+ return `<div class="cc" role="img" aria-label="Monthly revenue and expenses chart">${ms.map(r=>`<div class="cg"><div class="cb"><i class="c0" style="height:${r.r/mx*100}%"></i><i class="c1" style="height:${r.e/mx*100}%"></i></div><span>${esc(r.k.slice(2))}</span></div>`).join('')}</div><p class="hint"><span class="dot" style="background:#6d28d9"></span>Revenue<span class="dot" style="background:#ec4899"></span>Expenses</p>`}
+const RN='Revenue = order amounts for orders that are not Cancelled or Returned. Estimated profit = revenue − purchase cost of sold products (matched by product name) − expenses in the range.';
+R.dashboard=()=>{const m=MR(),low=lowList(),rec=[...m.fo].sort(E.orders.o).slice(0,5);
+ return `<h2>Dashboard</h2>${memOnly?'<div class="warn" role="alert">Browser storage is unavailable, so data will be lost when you close this page. Use Backup & Settings → Export backup.</div>':''}${rgUI()}
+<div class="grid">${s3('Revenue (sales)',fmt(m.rev),'Not profit')}${s3('Estimated profit',fmt(m.profit),(m.rev?(m.profit/m.rev*100).toFixed(1):'0.0')+'% margin')}${s3('Expenses',fmt(m.exp))}${s3('Orders',m.fo.length)}${s3('Delivered',m.del)}${s3('Pending',m.pen)}${s3('Cancelled / returned',m.can+' / '+m.ret)}${s3('Average order value',fmt(m.aov))}${s3('Products',D.products.length,m.stock_=sum(D.products,p=>num(p.qty))+' units in stock')}${s3('Customers',D.customers.length)}${s3('COD still to collect',fmt(M().codDue),'All time')}</div>
+<div class="card"><h3>Quick actions</h3><div class="bar"><button class="btn" data-act="add" data-en="orders">+ New order</button><button class="btn" data-act="add" data-en="products">+ New product</button><button class="btn" data-act="add" data-en="customers">+ New customer</button><button class="btn" data-act="add" data-en="expenses">+ New expense</button><button class="btn ghost" data-act="go" data-s="invoice">Create invoice</button><button class="btn ghost" data-act="go" data-s="settings">Backup & export</button></div></div>
+<div class="card"><h3>Revenue and expenses by month</h3>${mchart(mon(m).slice(-12))}<p class="hint">${esc(RN)}</p></div>
+<div class="card"><h3>Recent orders</h3>${rec.length?rec.map(o=>`<div class="kv"><span>${esc(o.customer)}<br><small class="hint">${esc(o.date)} · ${esc(o.product||'-')} ×${esc(o.qty)}</small></span><span>${esc(fmt(o.amount))}<br>${bdg(o.status)}</span></div>`).join(''):'<p class="hint">No orders in this range.</p>'}</div>
+<div class="card"><h3>Best-selling products</h3>${m.best.length?bars(m.best.map(([k,v])=>[k,v[0],v[0]+' sold / '+fmt(v[1])])):'<p class="hint">No sales in this range.</p>'}</div>
+<div class="card"><h3>Low-stock alerts</h3>${low.length?low.map(p=>`<div class="kv"><span>${esc(p.name)}${p.size?' ('+esc(p.size)+')':''}</span><span><b class="neg">${esc(p.qty)} left</b> <button class="btn ghost sm" data-act="adj" data-id="${esc(p.id)}">Adjust stock</button></span></div>`).join(''):'<p class="hint">Nothing is running low.</p>'}</div>`};
+R.analytics=()=>{const m=MR(),ms=mon(m),eg={},cost=sum(D.products,p=>num(p.qty)*num(p.cost)),ret=sum(D.products,p=>num(p.qty)*num(p.price));
+ m.fe.forEach(e=>{eg[e.category]=(eg[e.category]||0)+num(e.amount)});
+ return `<h2>Business Analytics</h2>${rgUI()}<div class="card"><h3>Revenue vs. profit</h3>${kv([['Revenue (sales)',fmt(m.rev)],['− Purchase cost of sold products',fmt(m.cogs)],['− Expenses',fmt(m.exp)],['Estimated profit',fmt(m.profit),m.profit<0?'neg':'pos'],['Profit margin',(m.rev?m.profit/m.rev*100:0).toFixed(1)+'%']])}<p class="hint">${esc(RN)} ${m.unm?m.unm+' order(s) do not match a product name, so their cost counts as 0. ':''}Shipping you pay is only counted if you record it as an expense. Do not record stock purchases as expenses if the products are in your inventory, or cost is counted twice.</p></div>
+<div class="card"><h3>Monthly performance</h3>${mchart(ms.slice(-12))}<div class="tw"><table class="rs"><thead><tr><th>Month</th><th>Orders</th><th>Revenue</th><th>Change vs previous listed month</th><th>Expenses</th><th>Est. profit</th></tr></thead><tbody>${ms.map((r,i)=>{const q=ms[i-1];return `<tr><td data-l="Month">${esc(r.k)}</td><td data-l="Orders">${r.n}</td><td data-l="Revenue">${esc(fmt(r.r))}</td><td data-l="Change">${q&&q.r>0?((r.r-q.r)/q.r*100).toFixed(1)+'%':'-'}</td><td data-l="Expenses">${esc(fmt(r.e))}</td><td data-l="Est. profit" class="${r.p<0?'neg':'pos'}">${esc(fmt(r.p))}</td></tr>`}).join('')||'<tr><td colspan="6" class="hint">No data in this range.</td></tr>'}</tbody></table></div></div>
+<div class="card"><h3>Order status</h3>${m.fo.length?bars(ST.map(s=>[s,m.fo.filter(o=>o.status===s).length])):'<p class="hint">No orders in this range.</p>'}</div>
+<div class="card"><h3>Best-selling products</h3>${m.best.length?bars(m.best.map(([k,v])=>[k,v[0],v[0]+' sold / '+fmt(v[1])])):'<p class="hint">No sales in this range.</p>'}</div>
+<div class="card"><h3>Expense breakdown</h3>${m.fe.length?bars(Object.entries(eg).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,fmt(v)])):'<p class="hint">No expenses in this range.</p>'}</div>
+<div class="card"><h3>Inventory report (current, not date-filtered)</h3>${kv([['Products',D.products.length],['Units in stock',sum(D.products,p=>num(p.qty))],['Stock value at cost',fmt(cost)],['Stock value at selling price',fmt(ret)],['Potential gross profit',fmt(ret-cost)],['Out of stock',D.products.filter(p=>num(p.qty)<=0).length],['Low stock',lowList().length]])}</div>`};
+/* products */
+const stk=r=>num(r.qty)<=0?'<span class="b b-Cancelled">Out</span>':num(r.qty)<=lowOf(r)?'<span class="b b-Pending">Low</span>':'<span class="b b-Delivered">In stock</span>';
+const SORTS={name:(a,b)=>String(a.name).localeCompare(String(b.name)),lo:(a,b)=>num(a.qty)-num(b.qty),hi:(a,b)=>num(b.qty)-num(a.qty),price:(a,b)=>num(b.price)-num(a.price),new:(a,b)=>(b.created||0)-(a.created||0)};
+UI.products.s='name';
+E.products.f.splice(1,0,{k:'sku',l:'SKU / code'});E.products.s.push('sku');
+E.products.cols[0]=['Name / SKU',r=>r.name+(r.sku?' ['+r.sku+']':'')];E.products.cols[5]=['Stock',r=>({h:esc(r.qty)+' '+stk(r)})];
+E.products.o=(a,b)=>(SORTS[UI.products.s]||SORTS.name)(a,b);
+E.products.x=r=>`<button class="btn ghost sm" data-act="adj" data-id="${esc(r.id)}">Adjust stock</button> `;
+const f0=E.products.flt.fn;E.products.flt.fn=(r,v)=>v.startsWith('Category: ')?String(r.category||'')===v.slice(10):f0(r,v);
+Object.defineProperty(E.products.flt,'o',{get:()=>['Low stock','Out of stock','In stock',...[...new Set(D.products.map(p=>String(p.category||'').trim()).filter(Boolean))].sort().map(c=>'Category: '+c)]});
+const t0=E.products.top;E.products.top=()=>t0()+`<div class="bar"><div><label for="ps">Sort products by</label><select id="ps" data-sort="products">${[['name','Name'],['lo','Stock: low to high'],['hi','Stock: high to low'],['price','Price: high to low'],['new','Newest first']].map(([v,l])=>`<option value="${v}"${UI.products.s===v?' selected':''}>${l}</option>`).join('')}</select></div></div>`;
+A.adj=b=>{const p=D.products.find(x=>x.id===b.dataset.id);if(!p)return;const v=prompt('Adjust stock for "'+p.name+'" (now '+p.qty+').\nEnter units to add, or a negative number to remove (e.g. 10 or -3):');if(v===null)return;const n=Number(v.trim());
+ if(v.trim()===''||!Number.isInteger(n))return toast('Enter a whole number such as 10 or -3.','err');if(num(p.qty)+n<0)return toast('Stock cannot go below zero.','err');p.qty=num(p.qty)+n;save();refresh();toast('Stock is now '+p.qty+'.')};
+/* customers */
+const cOrders=c=>D.orders.filter(o=>String(o.customer).trim().toLowerCase()===String(c.name).trim().toLowerCase());
+const cSpent=c=>sum(cOrders(c).filter(o=>o.status!=='Cancelled'&&o.status!=='Returned'),o=>num(o.amount));
+E.customers.cols.push(['Total spent',r=>fmt(cSpent(r))]);
+E.customers.x=r=>`<button class="btn ghost sm" data-act="prof" data-id="${esc(r.id)}">Profile</button> `;
+E.customers.flt={l:'All customers',o:['With orders','No orders'],fn:(r,v)=>(cOrders(r).length>0)===(v==='With orders')};
+A.prof=b=>{const c=D.customers.find(x=>x.id===b.dataset.id);if(!c)return;lastF=document.activeElement;const os=cOrders(c).sort(E.orders.o);
+ $('#mr').innerHTML=`<div class="ov" data-act="ovclose"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${esc(c.name)}</h2><p>${esc([c.phone,c.email,c.city].filter(Boolean).join(' · '))}</p>${c.address?`<p class="pw">${esc(c.address)}</p>`:''}<div class="grid">${st('Orders',os.length)}${st('Total spent',fmt(cSpent(c)))}${st('COD unpaid',fmt(sum(os.filter(o=>o.payment==='COD'&&o.codPaid!=='Yes'&&['Shipped','Delivered'].includes(o.status)),o=>num(o.amount))))}</div><p class="hint">Orders are matched to this customer by exact name. Spending excludes cancelled and returned orders.</p><h3>Order history</h3>${os.length?os.map(o=>`<div class="kv"><span>${esc(o.date)} · ${esc(o.product||'-')} ×${esc(o.qty)}</span><span>${esc(fmt(o.amount))} ${bdg(o.status)}</span></div>`).join(''):'<p class="hint">No orders yet.</p>'}<div class="ac"><button class="btn ghost" data-act="close">Close</button></div></div></div>`};
+/* export, currency, backup centre */
+const CC={products:['name','sku','category','size','color','cost','price','qty','low'],orders:['date','customer','phone','address','product','qty','amount','payment','codPaid','courier','tracking','status'],customers:['name','phone','email','city','address','notes'],expenses:['date','title','category','amount']};
+const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s)&&isNaN(Number(s)))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+A.csv=b=>{const en=b.dataset.en;if(!D[en].length)return toast('Nothing to export yet.','err');const cs=CC[en];
+ try{const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+[cs.join(','),...D[en].map(r=>cs.map(k=>cell(r[k])).join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='sellermate-'+en+'-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast(E[en].t+'s exported as CSV.')}catch(e){toast('Export failed in this browser.','err')}};
+const _rs=R.settings;R.settings=()=>{const kb=(JSON.stringify(D).length/1024).toFixed(1),cs=['PKR','USD','GBP','AED','EUR','SAR'];
+ return _rs().replace('<h2>Settings & Backup</h2>',`<h2>Backup centre & settings</h2><div class="card"><h3>Display currency</h3><div class="fld"><label for="st_cursel">Currency</label><select id="st_cursel">${cs.concat(cs.includes(D.settings.cur)?[]:[D.settings.cur]).map(c=>`<option${c===D.settings.cur?' selected':''}>${esc(c)}</option>`).join('')}</select></div><p class="hint"><b>Important:</b> this only changes the label shown beside amounts. It does <b>not</b> convert existing records or use exchange rates. Choose one currency and keep entering amounts in it. For any other currency, type its code in the field below.</p></div><div class="card"><h3>Export as CSV</h3><p class="hint">CSV files open in Excel, Google Sheets and other spreadsheet apps. These are CSV files, not XLSX. Data size: about ${kb} KB. A safety copy of your pre-V3 data is kept in this browser.</p><div class="bar">${RK.map(k=>`<button class="btn ghost" data-act="csv" data-en="${k}">${E[k].t}s (${D[k].length})</button>`).join('')}</div></div>`)};
+/* invoice designs */
+const _ri=R.invoice;R.invoice=()=>{const h=_ri();return h.replace('<h3>Items','<div class="fld"><label for="iv_sty">Invoice design</label><select id="iv_sty"><option value="">Classic</option><option value="mod"'+(INV.sty==='mod'?' selected':'')+'>Modern (gradient header)</option></select></div><h3>Items')};
+const _pv=prev;prev=()=>{_pv();$('#invPrev').className='inv '+(INV.sty||'')};
+/* marketing */
+const _rm=R.marketing;R.marketing=()=>_rm().replace('<button class="btn" data-act="genMk">',mi('mk_disc','Sale discount % (optional)')+'<button class="btn" data-act="genMk">').replace('<b>Template-based generator.</b>','<b>Templates and tools, not AI.</b>');
+const mta=(id,t,v)=>{$('#mk_out').insertAdjacentHTML('beforeend',`<div class="card"><h3>${t} (template)</h3><label for="${id}" class="hint">Editable. Change anything before copying.</label><textarea id="${id}" style="min-height:140px"></textarea><div class="bar"><button class="btn" data-act="copy" data-t="${id}">Copy text</button></div></div>`);$('#'+id).value=v};
+const _g=A.genMk;A.genMk=()=>{if(!$('#mk_name').value.trim())return _g();_g();const n=$('#mk_name').value.trim(),cat=$('#mk_cat').value.trim(),pr=$('#mk_price').value.trim(),dc=$('#mk_disc').value.trim(),ft=$('#mk_feat').value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+ mta('mk_wa','WhatsApp message',`Hello! 👋\n\n${n} is now available.${ft.length?'\n'+ft.map(f=>'• '+f).join('\n'):''}${pr?'\n\nPrice: '+pr+(dc?' ('+dc+'% off)':''):''}\n\nReply to this message to place your order.`);
+ mta('mk_sale','Sale announcement',`🎉 SALE ALERT 🎉\n${n}${dc?' – '+dc+'% OFF':' – special price'}${pr?'\nNow: '+pr:''}\nWhile stock lasts. Order today!`);
+ mta('mk_promo','Promotional message',`Looking for ${cat||'something new'}? Check out ${n}.${ft.length?' '+ft.join(', ')+'.':''} Send us a message to order.`);
+ mta('mk_tags','Hashtag suggestions',$('#mk_cap').value.split('\n').pop())};
+/* landing, header link, extra input handlers */
+A.openApp=()=>{document.body.classList.remove('land');try{store&&store.setItem('sm_seen','1')}catch(e){}go('dashboard')};
+A.home=()=>{document.body.classList.add('land');window.scrollTo(0,0)};
+document.querySelector('header').insertAdjacentHTML('beforeend','<button type="button" class="btn sm" data-act="home">About</button>');
+try{if(!(store&&store.getItem('sm_seen')))document.body.classList.add('land')}catch(e){document.body.classList.add('land')}
+function V3in(e){const t=e.target;try{
+ if(t.dataset.rg){RG[t.dataset.rg]=t.value;if(e.type==='change')refresh()}
+ else if(t.dataset.sort){UI[t.dataset.sort].s=t.value;$('#L_'+t.dataset.sort).innerHTML=listHTML(t.dataset.sort)}
+ else if(t.id==='st_cursel'&&e.type==='change'){D.settings.cur=t.value;INV=null;save();refresh();toast('Display currency set to '+t.value+'. Existing amounts were not converted.')}
+ else if(t.id==='iv_sty'){INV.sty=t.value;prev()}
+}catch(x){console.error(x)}}
+document.addEventListener('input',V3in);document.addEventListener('change',V3in);
 load();
 $('#nav').innerHTML=NAVS.map(([s,l])=>`<button type="button" data-act="go" data-s="${s}">${l}</button>`).join('');
 go('dashboard');
